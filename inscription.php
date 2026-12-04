@@ -1,5 +1,6 @@
 <?php
 require_once 'lib/config.php';
+require_once 'lib/session.php';
 require_once 'lib/tools.php';
 require_once 'lib/pdo.php';
 require_once 'lib/user.php';
@@ -9,18 +10,32 @@ require_once 'templates/header.php';
 $errors = [];
 $messages = [];
 if (isset($_POST['addUser'])) {
-    /*
-        @todo On appelle addUser pour ajouter l'utilisateur
-        si true a été retourné, on affiche un message "Merci pour votre inscription"
-        sinon on affiche une erreur "Une erreur s'est produite lors de votre inscription"
-    */
+    if ($_POST['first_name'] === '' || $_POST['last_name'] === '' || $_POST['email'] === '' || $_POST['password'] === '') {
+        $errors[] = "Tous les champs sont obligatoires";
+    } else {
+        $res = addUser($pdo, $_POST['first_name'], $_POST['last_name'], $_POST['email'], $_POST['password']);
+        if ($res) {
+            $messages[] = "Merci pour votre inscription";
+        } else {
+            $errors[] = "Une erreur s'est produite lors de votre inscription";
+        }
+    }
 }
 
 ?>
     <h1>Inscription</h1>
 
 
-    <?php // @todo afficher les erreurs ?>
+    <?php foreach ($messages as $message) { ?>
+        <div class="alert alert-success" role="alert">
+            <?= $message; ?>
+        </div>
+    <?php } ?>
+    <?php foreach ($errors as $error) { ?>
+        <div class="alert alert-danger" role="alert">
+            <?= $error; ?>
+        </div>
+    <?php } ?>
 
     <form method="POST">
         <div class="mb-3">

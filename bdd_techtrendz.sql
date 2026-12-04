@@ -144,6 +144,21 @@ INSERT INTO `users` (`id`, `email`, `password`, `first_name`, `last_name`, `role
 (4, 'user@test.com', '$2y$10$iwpzJ3Q2im1Ci80YkplP7.nzh5hYay.GRYR7mLkwpqJ5F3rPYVkqC', 'John', 'Doe', 'user');
 
 --
+-- Structure de la table `comments` (bonus : commentaires)
+--
+
+CREATE TABLE IF NOT EXISTS `comments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `article_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `content` text NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `article_id` (`article_id`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+--
 -- Contraintes pour les tables déchargées
 --
 
@@ -152,6 +167,13 @@ INSERT INTO `users` (`id`, `email`, `password`, `first_name`, `last_name`, `role
 --
 ALTER TABLE `articles`
   ADD CONSTRAINT `articles_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`);
+
+--
+-- Contraintes pour la table `comments`
+--
+ALTER TABLE `comments`
+  ADD CONSTRAINT `comments_ibfk_1` FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `comments_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

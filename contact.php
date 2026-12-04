@@ -1,5 +1,6 @@
 <?php 
 require_once __DIR__."/lib/config.php";
+require_once __DIR__."/lib/session.php";
 require_once __DIR__."/templates/header.php"; 
 ?>
 
@@ -48,7 +49,7 @@ require_once __DIR__."/templates/header.php";
 <?php } ?>
 
 <?php foreach($errors as $error) { ?>
-    <div class="alert alert-success">
+    <div class="alert alert-danger">
         <?=$error; ?>
     </div>
 <?php } ?>
