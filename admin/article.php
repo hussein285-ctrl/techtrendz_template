@@ -124,17 +124,17 @@ if (isset($_POST['saveArticle'])) {
     <form method="POST" enctype="multipart/form-data">
         <div class="mb-3">
             <label for="title" class="form-label">Titre</label>
-            <input type="text" class="form-control" id="title" name="title" value="<?= $article['title']; ?>">
+            <input type="text" class="form-control" id="title" name="title" value="<?= htmlentities($article['title']); ?>">
         </div>
         <div class="mb-3">
             <label for="content" class="form-label">Contenu</label>
-            <textarea class="form-control" id="content" name="content" rows="8"><?= $article['content']; ?></textarea>
+            <textarea class="form-control" id="content" name="content" rows="8"><?= htmlentities($article['content']); ?></textarea>
         </div>
         <div class="mb-3">
             <label for="category" class="form-label">Catégorie</label>
             <select name="category_id" id="category" class="form-select">
                 <?php foreach ($categories as $category) { ?>
-                    <option value="1" <?php if (isset($article['category_id']) && $article['category_id'] == $category['id']) { ?>selected="selected" <?php }; ?>><?= $category['name'] ?></option>
+                    <option value="<?= $category['id'] ?>" <?php if (isset($article['category_id']) && $article['category_id'] == $category['id']) { ?>selected="selected" <?php }; ?>><?= $category['name'] ?></option>
                 <?php } ?>
             </select>
         </div>
